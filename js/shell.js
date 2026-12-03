@@ -24,7 +24,7 @@ const Shell = (() => {
         if (!round) return '';
 
         const status = Challenges.statusOf(round);
-        let text;
+        let text, linkHash = Router.buildHash('challenge'), linkLabel = 'Read the brief';
         if (status === 'upcoming') {
             const { weekday, day, month, time } = formatWATDateTime(round.opensAt);
             text = `Round ${round.round} opens ${weekday} ${day} ${month}, ${time}: ${round.title}`;
@@ -34,6 +34,8 @@ const Shell = (() => {
             text = `Round ${round.round} is closed — judging in progress`;
         } else if (round.winnerName) {
             text = `Congratulations to ${round.winnerName}, Round ${round.round} winner`;
+            linkHash = Router.buildHash('winners');
+            linkLabel = 'See the winner';
         } else {
             text = `Round ${round.round}: ${round.title}`;
         }
@@ -42,7 +44,7 @@ const Shell = (() => {
             <span class="ticker-item"${hidden ? ' aria-hidden="true"' : ''}>
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" class="shrink-0"><path d="M12 2 L14 9 L21 12 L14 15 L12 22 L10 15 L3 12 L10 9 Z" fill="var(--gold)"></path></svg>
                 <span class="font-inter font-medium text-[13px] text-[#D6E4F2] shell-sentence-case">${text}</span>
-                <a href="${Router.buildHash('challenge')}"${hidden ? ' tabindex="-1"' : ''} class="link-gold font-inter font-semibold text-[13px] shell-sentence-case">Read the brief</a>
+                <a href="${linkHash}"${hidden ? ' tabindex="-1"' : ''} class="link-gold font-inter font-semibold text-[13px] shell-sentence-case">${linkLabel}</a>
             </span>`;
 
         return `

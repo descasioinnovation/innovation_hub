@@ -560,9 +560,9 @@
     "closesAt": "2026-11-25T23:59:00+01:00",
     "datesApproximate": false,
     "datesNote": "Both dates taken verbatim from redesign/DESIGN_SPEC.md (\"Opens Monday 9 Nov 2026, 08:00 WAT. Closes Wednesday 25 Nov 2026, 23:59 WAT.\") — fully sourced, including the time-of-day, unlike Rounds 6-8’s opensAt.",
-    "winnerName": null,
-    "winnerLabel": null,
-    "winnerImage": null,
+    "winnerName": "Michael Oredunni",
+    "winnerLabel": "Round 9 Season's Greetings E-card Winner",
+    "winnerImage": "https://ik.imagekit.io/orxg6xgry/Innovation%20Hub/November%20winner.jpg",
     "requirements": [
       {
         "id": "canvasLink",
@@ -593,7 +593,7 @@
       "Official logo, brand and season colours.",
       "Share link opens without a sign-in."
     ],
-    "entryCount": 0,
+    "entryCount": 4,
     "page": {
       "intro": "Design Descasio's official season's greetings e-card: an interactive card, built in Gemini Canvas, that thanks our clients and partners for being part of our 2026. The winning card goes out to clients and partners from 1 December to mid-January.",
       "why": {
