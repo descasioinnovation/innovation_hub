@@ -345,10 +345,10 @@ const CHALLENGES = [
         closesAt: `2026-11-25T23:59:00${WAT}`,
         datesApproximate: false,
         datesNote: 'Both dates taken verbatim from redesign/DESIGN_SPEC.md ("Opens Monday 9 Nov 2026, 08:00 WAT. Closes Wednesday 25 Nov 2026, 23:59 WAT.") — fully sourced, including the time-of-day, unlike Rounds 6-8’s opensAt.',
-        winnerName: null,
-        winnerLabel: null,
-        winnerImage: null,
-        winningSubmissionId: null,
+        winnerName: 'Michael Oredunni',
+        winnerLabel: "Round 9 Season's Greetings E-card Winner",
+        winnerImage: 'https://ik.imagekit.io/orxg6xgry/Innovation%20Hub/November%20winner.jpg',
+        winningSubmissionId: 'UVoEZO4x01Qwl6456R06',
         requirements: [
             { id: 'canvasLink', label: 'Gemini Canvas share link', type: 'url', required: true, _note: 'Renamed from canvasShareLink to canvasLink (scripts/patch-round9-field.js) to reuse Round 3\'s existing field name for the same kind of answer.', placeholder: 'https://gemini.google.com/share/…' },
             { id: 'toolsUsed', label: 'Tools used', type: 'multiselect', required: true, options: ['Gemini Canvas', 'Claude', 'ChatGPT', 'Canva', 'Figma', 'Other'] }
@@ -359,9 +359,9 @@ const CHALLENGES = [
             'Official logo, brand and season colours.',
             'Share link opens without a sign-in.'
         ],
-        entryCount: 0,
+        entryCount: 4,
         page: ROUND9_PAGE,
-        _source: "redesign/DESIGN_SPEC.md, \"Round 9 (November) values\" section, captured verbatim. Spec also notes: before opensAt, the hero and form should show \"Opens Monday 9 Nov, 8:00 AM\" instead of a countdown, and the form should be disabled — that's app-code behavior, not seed data, flagging it here so it isn't lost."
+        _source: "redesign/DESIGN_SPEC.md, \"Round 9 (November) values\" section, captured verbatim. Spec also notes: before opensAt, the hero and form should show \"Opens Monday 9 Nov, 8:00 AM\" instead of a countdown, and the form should be disabled — that's app-code behavior, not seed data, flagging it here so it isn't lost. Winner (Michael Oredunni, 4 final valid entries) confirmed by judges 2026-12-03 and applied live via scripts/set-winner.js + scripts/patch-round9-results.js."
     }
 ];
 

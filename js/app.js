@@ -411,9 +411,13 @@
                 : status === 'judging' ? 'Judging in progress'
                 : status === 'closed' ? 'Submissions closed'
                 : 'Submit your entry';
-            const submitCta = submitDisabled
-                ? `<span class="inline-flex items-center h-12 px-6 rounded-full border border-border-strong text-text-faint font-inter font-semibold text-[15px] shell-sentence-case cursor-not-allowed opacity-70 whitespace-nowrap">${submitLabel}</span>`
-                : `<a href="#submit" class="btn-outline inline-flex items-center h-12 px-6 rounded-full border-[1.5px] border-[#7FA9D6] text-text-strong font-inter font-semibold text-[15px] shell-sentence-case no-underline">Submit your entry</a>`;
+            // Once a round is closed and judged, there's nothing left to submit - drop the
+            // disabled "Submissions closed" pill entirely and offer the winning entry instead.
+            const submitCta = (status === 'closed' && round.winnerName)
+                ? `<button type="button" onclick="showDetails('${round.winningSubmissionId}')" class="btn-outline inline-flex items-center h-12 px-6 rounded-full border-[1.5px] border-[#7FA9D6] bg-transparent text-text-strong font-inter font-semibold text-[15px] shell-sentence-case cursor-pointer">See the winning entry</button>`
+                : submitDisabled
+                    ? `<span class="inline-flex items-center h-12 px-6 rounded-full border border-border-strong text-text-faint font-inter font-semibold text-[15px] shell-sentence-case cursor-not-allowed opacity-70 whitespace-nowrap">${submitLabel}</span>`
+                    : `<a href="#submit" class="btn-outline inline-flex items-center h-12 px-6 rounded-full border-[1.5px] border-[#7FA9D6] text-text-strong font-inter font-semibold text-[15px] shell-sentence-case no-underline">Submit your entry</a>`;
 
             // --- Countdown / status text ---
             const countdownBlock = state.timeLeft && state.timeLeft.showCountdown ? `
@@ -709,7 +713,8 @@
                             note, noteColorClass, statusLabel,
                             statusClasses: statusClasses.replace('shell-sentence-case', ''),
                             statusDot: isOpen ? '<span class="w-2 h-2 rounded-full bg-green"></span>' : '',
-                            entriesDisplay, isUpcoming
+                            entriesDisplay, isUpcoming,
+                            isClosed: status === 'closed', ctaHref
                         }) : `
                         <section aria-live="polite" class="flex-[999_1_560px] min-w-0 rounded-[24px] bg-surface border border-border overflow-hidden">
                             <div class="p-8 flex flex-col gap-3.5" style="${bannerBg}">
@@ -879,7 +884,13 @@
             const isOpen = status === 'open';
             const isUpcoming = ctx.isUpcoming;
 
-            const submitBtn = `<a href="#submit" class="btn-coral inline-flex items-center h-12 px-6 rounded-full bg-coral-btn text-text-strong font-inter font-semibold text-[15px] no-underline">Submit your entry</a>`;
+            // Closed + judged: there's nothing left to submit - swap for the same "See the
+            // winner" link the simple panel uses (ctx.ctaHref -> Winners tab). The closed
+            // note itself (ctx.note, "Submissions closed. This round is read-only.") already
+            // renders next to the buttons below since isUpcoming is false.
+            const submitBtn = ctx.isClosed
+                ? `<a href="${ctx.ctaHref}" class="btn-coral inline-flex items-center h-12 px-6 rounded-full bg-coral-btn text-text-strong font-inter font-semibold text-[15px] no-underline">See the winner</a>`
+                : `<a href="#submit" class="btn-coral inline-flex items-center h-12 px-6 rounded-full bg-coral-btn text-text-strong font-inter font-semibold text-[15px] no-underline">Submit your entry</a>`;
             const upcomingNoteHtml = isUpcoming
                 ? `<span class="no-print font-inter font-semibold text-[13px]" style="color:var(--gold-text)">Opens ${formatWATDateTime(round.opensAt).weekday} ${formatShortDateWAT(round.opensAt)}, ${formatWATDateTime(round.opensAt).time}</span>`
                 : '';
@@ -1864,7 +1875,11 @@
 
             const current = Challenges.currentRound();
             const currentStatus = current ? Challenges.statusOf(current) : null;
-            const upNext = (current && (currentStatus === 'open' || currentStatus === 'upcoming' || currentStatus === 'judging')) ? current : null;
+            // "Up next" falls back to the next undecided month in MONTHLY_RECORDS (e.g.
+            // December's year-end finale placeholder, which has no round yet) once every
+            // real round is closed - rather than just saying "all rounds complete".
+            const nextUp = infos.find(i => !i.name) || null;
+            const nextUpIsOpenRound = !!(nextUp && nextUp.round && Challenges.statusOf(nextUp.round) === 'open');
 
             const spotlightHtml = latest ? `
             <section class="relative overflow-hidden rounded-[28px] p-9 border flex flex-wrap gap-8 items-center" style="background:radial-gradient(circle at 85% 20%, rgba(242,181,68,0.22) 0%, #003366 45%, #061A33 100%);border-color:rgba(242,181,68,0.4)">
@@ -1887,9 +1902,9 @@
             const highlightsHtml = `
             <section aria-label="Highlights" class="grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))">
                 <div class="p-5 rounded-[18px] bg-surface border border-border"><div class="font-inter font-medium text-[13px] text-text-muted">Rounds decided</div><div class="font-poppins font-bold text-[30px] text-text-strong mt-1">${roundsDecided} <span class="font-inter font-medium text-sm text-text-muted">of ${roundsTotal}</span></div></div>
-                <div class="p-5 rounded-[18px] bg-surface border border-border"><div class="font-inter font-medium text-[13px] text-text-muted">Two-time winners</div><div class="font-poppins font-semibold text-base leading-[1.4] text-text-strong mt-1.5">${repeatWinners.length ? repeatWinners.join('<br>') : 'None yet'}</div></div>
+                <div class="p-5 rounded-[18px] bg-surface border border-border"><div class="font-inter font-medium text-[13px] text-text-muted">Repeat winners</div><div class="font-poppins font-semibold text-base leading-[1.4] text-text-strong mt-1.5">${repeatWinners.length ? repeatWinners.map(n => `${n} (${nameCounts[n]} wins)`).join('<br>') : 'None yet'}</div></div>
                 <div class="p-5 rounded-[18px] bg-surface border border-border"><div class="font-inter font-medium text-[13px] text-text-muted">Different winners</div><div class="font-poppins font-bold text-[30px] text-text-strong mt-1">${differentWinners}</div></div>
-                <div class="p-5 rounded-[18px] bg-surface border" style="border-color:rgba(63,166,107,0.5)"><div class="font-inter font-medium text-[13px] text-text-muted">Up next</div>${upNext ? `<div class="font-poppins font-semibold text-base leading-[1.4] text-text-strong mt-1.5">Round ${upNext.round} · ${upNext.month}</div><a href="#submit" class="link-text font-inter font-semibold text-[13px]">Enter now</a>` : `<div class="font-poppins font-semibold text-base leading-[1.4] text-text-strong mt-1.5">All rounds complete</div>`}</div>
+                <div class="p-5 rounded-[18px] bg-surface border" style="border-color:rgba(63,166,107,0.5)"><div class="font-inter font-medium text-[13px] text-text-muted">Up next</div>${nextUp ? `<div class="font-poppins font-semibold text-base leading-[1.4] text-text-strong mt-1.5">${nextUp.round ? `Round ${nextUp.round.round} · ${nextUp.month}` : `Year-end awards · ${nextUp.month}`}</div>${nextUpIsOpenRound ? `<a href="#submit" class="link-text font-inter font-semibold text-[13px]">Enter now</a>` : ''}` : `<div class="font-poppins font-semibold text-base leading-[1.4] text-text-strong mt-1.5">All rounds complete</div>`}</div>
             </section>`;
 
             const gridHtml = infos.map(info => {

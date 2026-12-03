@@ -79,9 +79,10 @@
             },
             {
                 month: "November",
-                winner: null,
-                solution: null,
-                status: "upcoming"
+                winner: "Michael Oredunni",
+                solution: "Round 9 Season's Greetings E-card Winner",
+                status: "completed",
+                image: "https://ik.imagekit.io/orxg6xgry/Innovation%20Hub/November%20winner.jpg"
             },
             {
                 month: "December",
@@ -103,7 +104,8 @@
                 r6: 3,
                 r7: 0.5,
                 r8: 2,
-                cumulativeScore: 11.0,
+                r9: 3,
+                cumulativeScore: 14.0,
                 rank: 1
             },
             {
@@ -117,6 +119,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 10.0,
                 rank: 2
             },
@@ -131,7 +134,8 @@
                 r6: 0,
                 r7: 2,
                 r8: 3,
-                cumulativeScore: 6.0,
+                r9: 2,
+                cumulativeScore: 8.0,
                 rank: 3
             },
             {
@@ -145,6 +149,37 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
+                cumulativeScore: 4.0,
+                rank: 4
+            },
+            {
+                name: "Solomon Ojeigbo",
+                email: "solomon.ojeigbo@descasio.io",
+                r1: 0.5,
+                r2: 2,
+                r3: 0,
+                r4: 0.0,
+                r5: 0.0,
+                r6: 0,
+                r7: 0.5,
+                r8: 0.5,
+                r9: 0.5,
+                cumulativeScore: 4.0,
+                rank: 4
+            },
+            {
+                name: "Sodiq Fakeye",
+                email: "sodiq.fakeye@descasio.io",
+                r1: 0,
+                r2: 0,
+                r3: 0,
+                r4: 0.0,
+                r5: 1.5,
+                r6: 0,
+                r7: 1,
+                r8: 0.5,
+                r9: 1,
                 cumulativeScore: 4.0,
                 rank: 4
             },
@@ -159,20 +194,7 @@
                 r6: 0,
                 r7: 3,
                 r8: 0.5,
-                cumulativeScore: 3.5,
-                rank: 5
-            },
-            {
-                name: "Solomon Ojeigbo",
-                email: "solomon.ojeigbo@descasio.io",
-                r1: 0.5,
-                r2: 2,
-                r3: 0,
-                r4: 0.0,
-                r5: 0.0,
-                r6: 0,
-                r7: 0.5,
-                r8: 0.5,
+                r9: 0,
                 cumulativeScore: 3.5,
                 rank: 5
             },
@@ -187,6 +209,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 3.0,
                 rank: 6
             },
@@ -201,20 +224,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0.5,
-                cumulativeScore: 3.0,
-                rank: 6
-            },
-            {
-                name: "Sodiq Fakeye",
-                email: "sodiq.fakeye@descasio.io",
-                r1: 0,
-                r2: 0,
-                r3: 0,
-                r4: 0.0,
-                r5: 1.5,
-                r6: 0,
-                r7: 1,
-                r8: 0.5,
+                r9: 0,
                 cumulativeScore: 3.0,
                 rank: 6
             },
@@ -229,6 +239,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 2.5,
                 rank: 7
             },
@@ -243,6 +254,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 2.0,
                 rank: 8
             },
@@ -257,6 +269,7 @@
                 r6: 0,
                 r7: 1,
                 r8: 0.5,
+                r9: 0,
                 cumulativeScore: 1.5,
                 rank: 9
             },
@@ -271,6 +284,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 1,
+                r9: 0,
                 cumulativeScore: 1.0,
                 rank: 10
             },
@@ -285,6 +299,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0.5,
+                r9: 0,
                 cumulativeScore: 1.0,
                 rank: 10
             },
@@ -299,6 +314,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 1.0,
                 rank: 10
             },
@@ -313,6 +329,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 1.0,
                 rank: 10
             },
@@ -327,6 +344,7 @@
                 r6: 0,
                 r7: 0.5,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 1.0,
                 rank: 10
             },
@@ -341,6 +359,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             },
@@ -355,6 +374,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             },
@@ -369,6 +389,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             },
@@ -383,6 +404,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             },
@@ -397,6 +419,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             },
@@ -411,6 +434,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             },
@@ -425,6 +449,7 @@
                 r6: 0,
                 r7: 0.5,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             },
@@ -439,6 +464,7 @@
                 r6: 0,
                 r7: 0.5,
                 r8: 0,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             },
@@ -453,6 +479,7 @@
                 r6: 0,
                 r7: 0,
                 r8: 0.5,
+                r9: 0,
                 cumulativeScore: 0.5,
                 rank: 11
             }
